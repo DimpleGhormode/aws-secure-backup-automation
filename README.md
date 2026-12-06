@@ -113,3 +113,6 @@ echo "Backup completed successfully!"
 CRON_TZ=Asia/Kolkata
 0 1 * * * /usr/local/bin/s3-backup.sh >> /var/log/s3-backup.log 2>&1
 ```
+## Project Screenshots
+
+![VPC Configuration](screenshorts/Screenshot 2026-12-06 151349.png)
