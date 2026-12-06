@@ -39,3 +39,77 @@ The project also includes IAM role-based access control, an S3 VPC Gateway Endpo
 5. A Bash script uses AWS CLI `aws s3 sync` to upload files.
 6. Linux Crontab executes the backup script every day at 1:00 AM IST.
 7. Files can be restored from S3 to `/opt/restore-data/`.
+
+## Implementation Steps
+
+### 1. VPC Configuration
+- Created a custom VPC named `backup-project-vpc`.
+- Configured public and private subnets.
+- Created and attached an Internet Gateway.
+- Configured the public route table.
+
+### 2. EC2 Configuration
+- Launched an Ubuntu 24.04 EC2 instance.
+- Configured SSH access through a security group.
+- Installed and configured AWS CLI.
+
+### 3. S3 Configuration
+- Created a private S3 bucket.
+- Enabled Block Public Access.
+- Enabled server-side encryption using SSE-S3.
+
+### 4. IAM Configuration
+- Created a custom IAM policy with restricted S3 permissions.
+- Created an EC2 IAM role.
+- Attached the role to the EC2 instance.
+- Verified access using AWS STS and AWS CLI.
+
+### 5. VPC Gateway Endpoint
+- Created an S3 Gateway Endpoint.
+- Associated it with the VPC route table.
+- Verified EC2 access to S3.
+
+### 6. Backup Automation
+- Created a Bash script at `/usr/local/bin/s3-backup.sh`.
+- Used `aws s3 sync` to upload files.
+- Configured Linux Crontab to run the script daily at 1:00 AM IST.
+
+### 7. Restore Testing
+- Restored backup files from S3 to `/opt/restore-data/`.
+- Verified the restored files and their contents.
+
+  ## Testing & Verification
+
+The following tests were performed successfully:
+
+- [x] Verified EC2 IAM role using `aws sts get-caller-identity`.
+- [x] Listed the S3 bucket using AWS CLI.
+- [x] Uploaded backup files from EC2 to S3.
+- [x] Modified a source file and verified synchronization.
+- [x] Restored files from S3 to the EC2 instance.
+- [x] Verified restored file contents.
+- [x] Tested automatic execution using Linux Crontab.
+- [x] Verified Cron execution through log output.
+
+## Backup Script
+
+The backup script uses AWS CLI synchronization:
+
+```bash
+#!/bin/bash
+set -e
+
+SOURCE="/opt/backup-data"
+DESTINATION="s3://dimple-aws-backup-project/backup/"
+
+aws s3 sync "$SOURCE" "$DESTINATION"
+
+echo "Backup completed successfully!"
+```
+
+## Cron Schedule
+
+```cron
+CRON_TZ=Asia/Kolkata
+0 1 * * * /usr/local/bin/s3-backup.sh >> /var/log/s3-backup.log 2>&1
+```
