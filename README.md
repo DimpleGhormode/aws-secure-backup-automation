@@ -39,6 +39,7 @@ The project also includes IAM role-based access control, an S3 VPC Gateway Endpo
 5. A Bash script uses AWS CLI `aws s3 sync` to upload files.
 6. Linux Crontab executes the backup script every day at 1:00 AM IST.
 7. Files can be restored from S3 to `/opt/restore-data/`.
+   ![AWS Project Architecture](screenshorts/image.png)
 
 ## Implementation Steps
 
@@ -113,3 +114,22 @@ echo "Backup completed successfully!"
 CRON_TZ=Asia/Kolkata
 0 1 * * * /usr/local/bin/s3-backup.sh >> /var/log/s3-backup.log 2>&1
 ```
+## Project Screenshots
+
+### 1. AWS VPC Configuration
+![VPC Configuration](screenshorts/Screenshot%202026-12-06%20151349.png)
+
+### 2. EC2 Instance
+![EC2 Instance](screenshorts/Screenshot%202026-12-06%20151419.png)
+
+### 3. S3 Bucket
+![S3 Bucket](screenshorts/Screenshot%202026-12-06%20151513.png)
+
+### 4. IAM Configuration
+![IAM Configuration](screenshorts/Screenshot%202026-12-06%20151624.png)
+
+### 5. Backup Automation
+![Backup Automation](screenshorts/Screenshot%202026-12-06%20151850.png)
+
+### 6. Backup Verification
+![Backup Verification](screenshorts/Screenshot%202026-12-06%20152343.png)
